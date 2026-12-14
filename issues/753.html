@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Issue #753 — 전송 확인 범위 확장·기존 요청 계속·bound UI 후속</title>
+<style>
+*{box-sizing:border-box}body{background:#0e0b1f;color:#ece8ff;margin:0;font:16px/1.6 system-ui,sans-serif;padding:clamp(16px,5vw,64px);word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:980px;margin:auto}h1{font-size:clamp(24px,4vw,38px);letter-spacing:-.05em;margin:8px 0}small,p{color:#a9a2c9}small{letter-spacing:.06em}
+nav,.actions{display:flex;flex-wrap:wrap;gap:8px}button{color:inherit;background:#262046;border:1px solid #3a3260;padding:10px 16px;min-height:48px;border-radius:24px;font:inherit;cursor:pointer}
+button[aria-pressed=true],.main{background:#9c8fff;color:#120e2a;font-weight:700}button:focus-visible{outline:3px solid #ece8ff}
+.stage{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:clamp(24px,6vw,72px);align-items:center;margin-top:32px}
+[hidden]{display:none}.phone{border:1px solid #3a3260;border-radius:28px;padding:20px 16px;background:#1e1838}.bar{padding:0 0 16px;border-bottom:1px solid #3a3260;font-weight:700}h2{font-size:21px;letter-spacing:-.04em}
+article{padding:14px 12px;background:#262046;border-radius:16px;margin:8px 0}article strong,article span{display:block}span,aside b{color:#9c8fff}article p{margin:2px 0;font-size:14px}
+aside{max-width:35ch}.actions{justify-content:flex-end}.actions button{cursor:default}aside p{color:#ece8ff}header p{margin:0 0 24px}@media(max-width:720px){.stage{grid-template-columns:minmax(0,390px);justify-content:center}aside{max-width:none}}
+</style></head>
+<body><main><header><small>some:You　 /　 #753　 /　 화면 설계안</small><h1>전송 확인 범위 확장·기존 요청 계속·bound UI 후속</h1><p>대화 · 설정 · Persona 사진　/　아래 탭에서 화면 상태를 비교하세요.</p></header>
+<nav aria-label="화면 상태"><button aria-pressed="true" aria-controls="chat">첫 전송 확인</button><button aria-pressed="false" aria-controls="support">동의 대기</button><button aria-pressed="false" aria-controls="resume">기존 요청</button><button aria-pressed="false" aria-controls="media">미디어와 샘플</button><button aria-pressed="false" aria-controls="photo">사진 저장</button><button aria-pressed="false" aria-controls="blocked">확인 불가</button></nav>
+<section class="stage" id="chat">
+<div class="phone"><div class="bar">이 대화의 역할</div><h2>받는 회사를 확인해 주세요</h2><article><strong>대화</strong><span>xAI · 확인 완료</span><p>Persona, 대화, 기억, 로어, 첨부, 도구 결과</p></article>
+<article><strong>기억 회상</strong><span>OpenAI · 확인 필요</span><p>대화</p></article>
+<article><strong>로어 판단</strong><span>Anthropic · 확인 필요</span><p>Persona, 대화, 기억, 로어</p></article>
+<p>회사마다 전송할 수 있는 정보 종류를 읽고 선택해 주세요. 아래는 OpenAI 선택 예시입니다.</p>
+<div class="actions"><button disabled>OpenAI 거절</button><button class="main" disabled>OpenAI 전송 동의</button></div></div>
+<aside><b>01　/　첫 전송 확인</b><h2>채팅 전송을 누른 뒤 · 입력은 그대로 유지</h2><p>기록 후 자동 전송하지 않아요. 모든 확인이 끝나면 대화로 돌아가 직접 보내세요. 미디어만 담당하는 회사는 이 확인에 포함하지 않아요.</p><small>화면 예시 · 실제 전송 기능 없음</small></aside></section>
+<section class="stage" id="support" hidden>
+<div class="phone"><div class="bar">이 대화의 역할</div><h2>동의를 기다리는 작업</h2><article><strong>기억 정리</strong><span>OpenAI · 동의 대기</span><p>첫 전송 확인이 필요해요.</p></article>
+<article><strong>로어 판단</strong><span>Anthropic · 동의 대기</span><p>첫 전송 확인이 필요해요.</p></article>
+<p>첫 전송 확인에서 보조 역할의 회사와 정보 종류를 검토하세요.</p>
+<div class="actions"><button disabled>닫기</button><button class="main" disabled>첫 전송 확인 열기</button></div></div>
+<aside><b>02　/　동의 대기</b><h2>작업별 상태 · 회사와 사유를 함께 표시</h2><p>조회할 수 없을 때는 확인할 수 없다고 표시하고 다시 읽기를 제공해요. 작업이 없으면 대기 항목이 없다고 안내해요.</p><small>화면 예시 · 실제 전송 기능 없음</small></aside></section>
+<section class="stage" id="resume" hidden>
+<div class="phone"><div class="bar">이 대화의 역할</div><h2>계속할 요청을 선택하세요</h2><article><strong>대화 요청 1</strong><span>확인 완료</span><p>같은 요청을 이어갈 수 있어요.</p></article>
+<article><strong>대화 요청 2</strong><span>동의 대기</span><p>먼저 수신 회사를 확인해 주세요.</p></article>
+<article><strong>미디어 요청</strong><span>결과 확인 중</span><p>중복을 막기 위해 다시 보내지 않아요.</p></article>
+<p>확인된 첫 번째 요청만 계속할 수 있어요.</p>
+<div class="actions"><button disabled>닫기</button><button class="main" disabled>기존 요청 계속</button></div></div>
+<aside><b>03　/　기존 요청</b><h2>대화 요청 · 이전 요청별로 따로 표시</h2><p>누르면 처리 중으로 바뀌고 중복 입력을 막아요. 대상이 바뀌거나 요청이 사라지면 이전 선택을 지우고 목록을 다시 읽어요.</p><small>화면 예시 · 실제 전송 기능 없음</small></aside></section>
+<section class="stage" id="media" hidden>
+<div class="phone"><div class="bar">첫 전송 확인</div><h2>선택한 작업을 확인해 주세요</h2><article><strong>수동 미디어</strong><span>이미지 · 확인 필요</span><p>생성 지시와 첨부</p></article>
+<article><strong>음성 샘플</strong><span>음성 · 확인 필요</span><p>낭독할 텍스트</p></article>
+<p>작업별 예시입니다. 선택한 회사의 유료 API 비용이 발생할 수 있어요.</p>
+<div class="actions"><button disabled>보류</button><button class="main" disabled>확인 기록</button></div></div>
+<aside><b>04　/　미디어와 샘플</b><h2>작업 진입 시 · 해당 작업의 회사만 표시</h2><p>동의를 기록해도 생성이나 샘플 재생은 시작되지 않아요. 원래 화면에서 해당 작업을 다시 선택하세요.</p><small>화면 예시 · 실제 전송 기능 없음</small></aside></section>
+<section class="stage" id="photo" hidden>
+<div class="phone"><div class="bar">Persona 사진</div><h2>사진을 기기에 저장했어요</h2><article><strong>기준 사진</strong><span>저장 완료</span><p>아직 분석하지 않았어요.</p></article>
+<article><strong>외형 분석</strong><span>첫 전송 확인 필요</span><p>분석 회사로 사진을 보낼 수 있어요.</p></article>
+<p>분석을 보류해도 저장한 사진은 남아요.</p>
+<div class="actions"><button disabled>나중에</button><button class="main" disabled>첫 전송 확인 열기</button></div></div>
+<aside><b>05　/　사진 저장</b><h2>사진 추가 후 · 분석 전</h2><p>거절하면 저장된 사진과 미분석 상태를 유지해요. 저장에 실패하면 확인을 열지 않고 저장 오류를 알려요.</p><small>화면 예시 · 실제 전송 기능 없음</small></aside></section>
+<section class="stage" id="blocked" hidden>
+<div class="phone"><div class="bar">전송 상태</div><h2>연결을 확인해 주세요</h2><article><strong>전송 보류</strong><span>연결 확인 필요</span><p>수신 회사를 확인할 수 없어요.</p></article>
+<article><strong>대상 삭제</strong><span>대기 종료</span><p>다른 Persona로 보내지 않아요.</p></article>
+<p>대상이 달라지면 이전 요청의 동작을 닫아요.</p>
+<div class="actions"><button class="main" disabled>닫기</button></div></div>
+<aside><b>06　/　확인 불가</b><h2>화면 설정과 실행 경로가 일치하지 않을 때</h2><p>일치하지 않는 회사 이름을 표시하지 않아요. 기존 구성은 기존 안내와 상한 문구를 유지해요. 다른 요청의 실패는 현재 대기 상태를 바꾸지 않아요.</p><small>화면 예시 · 실제 전송 기능 없음</small></aside></section>
+</main><script>
+const controls=document.querySelectorAll('nav button')
+controls.forEach(button=>button.onclick=()=>controls.forEach(item=>{
+  item.setAttribute('aria-pressed',String(item===button))
+  document.getElementById(item.getAttribute('aria-controls')).hidden=item!==button
+}))
+</script></body></html>
