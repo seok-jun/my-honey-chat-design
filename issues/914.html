@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Issue #914 — [UI] 채팅·페르소나 화면 잘림과 모델 선택·API 키 입력 개선</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f3fc,#0e0b1f);--paper:light-dark(#fff,#1e1838);--ink:light-dark(#1c1733,#ece8ff);--soft:light-dark(#5f5880,#bdb7dc);--main:light-dark(#4f3fc4,#9c8fff);--on:light-dark(#fff,#120e2a);--wash:light-dark(#ece8f8,#262046);--line:light-dark(#dcd5f2,#453b6b)}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;word-break:keep-all;margin:0}main{max-width:1080px;margin:auto;padding:24px 16px}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr));gap:16px;align-items:start}
+article{border:1px solid var(--line);border-radius:20px;padding:16px;background:var(--paper)}
+h1{font-size:24px}h2{font-size:18px;margin:0 0 12px}p,small{color:var(--soft)}
+.row,.cta,.field{padding:13px 14px;border:1px solid var(--line);border-radius:14px;margin:8px 0;min-height:48px}
+.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.on,.field{border:2px solid var(--main);background:var(--wash)}
+.cta{background:var(--main);color:var(--on);text-align:center;font-weight:600}
+aside{background:var(--wash);padding:12px;border-radius:12px}hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+</style>
+<main>
+<small>some:You　/　설계 시안　/　Issue #914</small>
+<h1>[UI] 채팅·페르소나 화면 잘림과 모델 선택·API 키 입력 개선</h1>
+<p>선택한 값과 저장된 값을 구분한다. 조작은 행 전체로 받고 글자가 커지면 다음 행으로 넘긴다. 아래는 동작 단계별 정적 예시다.</p>
+<section>
+<article><h2>채팅 모델 · 앱 기본</h2>
+<small>저장된 모델　모델 A</small>
+<div class="row">모델 A <small>○</small></div>
+<div class="row on"><b>모델 B</b> ✓</div>
+<div class="row">모델 C <small>○</small></div>
+<div class="row">사용할 수 없는 모델 <small>지원 전</small></div>
+<small>제공사별로 묶고 선택된 행은 색과 표시를 함께 쓴다. 대화 범위에는 기본값 상속을 함께 둔다.</small>
+<hr><b>선택한 모델 · 모델 B</b>
+<div class="cta">선택 확인</div><small>취소하면 기존 설정을 유지한다.</small></article>
+<article><h2>저장 전 확인</h2>
+<div class="row">모델 B <small>다시 선택</small></div>
+<b>최대 출력 토큰</b><div class="field">4096</div>
+<small>모델의 범위와 간격을 안내한다. 잘못된 값은 오류를 표시하고 저장을 막는다.</small>
+<div class="row">제공사 기본값 사용</div>
+<aside>회사별 전송 범주<br><small>실제 변경 대상과 전달 가능한 정보 범주를 표시한다.</small></aside>
+<div class="cta">확인하고 저장</div><small>확인 중·저장 중에는 중복 실행을 막는다. 실패하면 안내와 재확인 경로를 유지한다.</small></article>
+<article><h2>제공사 연결</h2>
+<div class="row">기기 API 키 <b>저장됨</b></div>
+<div class="row">제공사 인증 <small>검증 전</small></div>
+<h2>API 키 교체</h2>
+<div class="field">새 API 키를 입력하세요</div>
+<small>보호가 준비된 뒤 포커스를 둔다. 입력 전에는 저장이 비활성이다. 보호 실패 시 입력 없이 안내한다.</small>
+<div class="cta">키 저장</div><div class="row">취소</div>
+<small>등록 전에는 입력, 등록 후에는 교체로 표시한다. 편집 중 인증·삭제를 분리한다. 실패 시 입력을 비우고 재입력 방법을 보인다.</small></article>
+<article><h2>대화 상대 ▾</h2><aside>안내　　상세　　닫기</aside>
+<p style="text-align:center">날짜</p><div class="row">답변 영역</div>
+<div class="row"><small>시각</small> 듣기　⋮</div><hr>
+<small>안내 아래에서 대화가 시작된다. 짧은 화면의 행동 편집은 별도 스크롤 영역에 둔다. 상황 변경의 세 선택지와 취소를 끝까지 읽을 수 있어야 한다.</small></article>
+<article><h2>대화 상대</h2>
+<div class="row">상대 A <b>현재</b></div>
+<div class="row">상대 B <small>선택 →</small></div>
+<div class="row">현재 상대 상세</div><div class="cta">페르소나 관리</div>
+<small>제목부터 안내까지 스크롤한다. 조정 상단과 입력 영역은 테마에 맞는 배경과 글자색을 사용한다.</small></article>
+<article><h2>페르소나 관리</h2><b>상대 이름</b>
+<div class="row">상세 설정　대화하기 <b>⋮</b></div>
+<small>폭이 부족하면 작업을 줄바꿈한다. 헤더 이름은 한 줄로 제한한다.</small><hr>
+<h2>화면 이동</h2>
+<p>미디어 모아보기에서 뒤로 가면 채팅으로 돌아간다. 미디어가 없어도 동일하다.</p>
+<p>채팅의 모델 메뉴는 현재 대화의 역할로 바로 연결한다.</p></article>
+</section>
+<p>작은 화면은 320dp와 글자 1.3배, 낮은 화면은 높이 360dp를 기준으로 확인한다. 고정 작업이 내용을 가리지 않도록 스크롤 범위와 키보드 여백을 확보한다.</p>
+</main></html>
