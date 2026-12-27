@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Issue #916 — [Multi-API] 제공사 전체 모델 표시와 새 채팅 모델 선택·실행 및 공식 단가 자동 반영</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f3fc,#0e0b1f);--paper:light-dark(#fff,#1e1838);--ink:light-dark(#1c1733,#ece8ff);--soft:light-dark(#5f5880,#bdb7dc);--main:light-dark(#4f3fc4,#9c8fff);--on:light-dark(#fff,#120e2a);--wash:light-dark(#ece8f8,#262046);--line:light-dark(#dcd5f2,#453b6b)}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:1120px;margin:auto;padding:32px 16px}h1{font-size:24px;margin:8px 0}h2{font-size:18px;margin:0 0 8px}
+span,small,p{color:var(--soft);font-size:14px}small{display:block}strong{color:var(--main)}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;align-items:start;margin-top:24px}
+article{background:var(--paper);border-radius:20px;border:1px solid var(--line);padding:16px}
+.line,footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.action,.primary{display:inline-flex;align-items:center;min-height:48px;font-weight:600;color:var(--main)}
+.primary{background:var(--main);color:var(--on);padding:8px 16px;border-radius:16px}
+ul{list-style:none;padding:0;margin:8px 0 16px}li{padding:12px 8px;border-bottom:1px solid var(--line)}
+li.selected{background:var(--wash);border-radius:12px;border:1px solid var(--main)}.unavailable{color:var(--soft)}
+.note{background:var(--wash);padding:12px;border-radius:12px;margin:8px 0 16px}footer{border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+<main>
+<strong>some:You　/　#916　설계 시안</strong>
+<h1>채팅 모델 선택과 제공사별 목록 상태</h1>
+<p>합성 모델과 예시 단가를 사용한 정적 시안입니다. 앱 기본과 이 대화의 설정은 같은 순서로 표시합니다.</p>
+<section>
+<article>
+<h2>채팅 모델 · 앱 기본</h2>
+<small>저장된 모델　모델 A</small>
+<div class="line"><b>Anthropic · 4개</b><span class="action">목록 갱신</span></div>
+<ul>
+<li>모델 A<small>model-a · 저장됨</small></li>
+<li class="selected"><strong>✓ 모델 B · 선택 중</strong><small>model-b · 입력 $2 / 출력 $10</small></li>
+<li class="unavailable">모델 C<small>model-c · 단가를 확인할 수 없어요</small></li>
+<li class="unavailable">모델 D<small>model-d · 채팅 미지원</small></li>
+</ul>
+<small>미국 달러 기준 · 100만 토큰당 기본 요금</small>
+<div class="line"><b>OpenAI</b><span class="action">목록 갱신</span></div>
+<p>다음 회사도 같은 방식으로 이어집니다. 사용 가능한 모델을 누르면 선택 표시가 이동합니다.</p>
+<footer><span class="action">취소</span><span class="primary">모델 B 선택 확인</span></footer>
+</article>
+<article>
+<h2>모델 변경 확인 · 이 대화</h2>
+<div class="note"><small>앱 기본 상속 · 모델 A</small><strong>변경할 모델　모델 B</strong><small>Anthropic · model-b</small></div>
+<b>서비스 옵션</b><p>제공사 기본값 사용</p>
+<b>단가</b><p>입력 $2 · 출력 $10 / 100만 토큰<br>제공사 공식 가격표 · 오늘 10:00 확인</p>
+<b>전송할 정보</b><p>Anthropic에 대화와 첨부를 보냅니다.</p>
+<footer><span class="action">취소</span><span class="primary">확인하고 저장</span></footer>
+<p>저장하면 다음 요청부터 이 대화에만 적용됩니다. 취소하면 기존 설정을 유지합니다.</p>
+<div class="note"><b>저장 후</b><small>이 대화 · 모델 B</small></div>
+</article>
+<article>
+<h2>연결별 목록 상태</h2>
+<p>각 예시는 해당 회사의 목록 자리에 표시됩니다. 다른 회사의 선택지는 유지합니다.</p>
+<ul>
+<li><b>조회 중</b><small>모델 목록을 불러오고 있어요.</small></li>
+<li><b>빈 목록</b><small>이 연결에서 제공하는 모델이 없어요.</small><span class="action">다시 조회</span></li>
+<li><b>조회 실패</b><small>목록을 불러오지 못했어요. 저장한 모델은 유지돼요.</small><span class="action">다시 시도</span></li>
+<li><b>이전 목록</b><small>갱신 실패 · 오늘 10:00에 확인한 목록이에요.</small><span class="action">다시 시도</span></li>
+<li><b>권한 없음</b><small>모델 E · 이 키로 사용할 수 없어요.</small></li>
+<li><b>연결 변경</b><small>새 연결의 목록을 확인해 주세요.</small><span class="action">목록 갱신</span></li>
+</ul>
+<p>다시 조회하면 해당 회사만 조회 중으로 바뀝니다. 연결을 바꾸거나 삭제하면 이전 연결의 목록을 지웁니다.</p>
+</article>
+</section>
+</main>
+</body>
+</html>
