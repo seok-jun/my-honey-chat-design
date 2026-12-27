@@ -8,6 +8,7 @@
 *{box-sizing:border-box}body{--bg:#0e0b1f;--card:#1e1838;--line:#3a3260;--ink:#ece8ff;--note:#a9a2c9;--accent:#9c8fff;--on:#120e2a;background:var(--bg);color:var(--ink);font:16px/1.55 Pretendard,"Malgun Gothic",sans-serif;margin:0;word-break:keep-all;overflow-wrap:anywhere}
 body.light{--bg:#f5f3fc;--card:white;--line:#dcd5f2;--ink:#1c1733;--note:#5f5880;--accent:#4f3fc4;--on:white}
 main{max-width:1160px;margin:auto;padding:4vw}h1{font-size:clamp(24px,3vw,36px);letter-spacing:-.04em;margin:10px 0}h2{font-size:1.23em;margin:0 0 20px}h3,header{color:var(--accent);font-size:.9em}h3{margin:22px 0 8px}small,p{display:block;color:var(--note);font-size:.87em}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin:30px 0}article,div,button{border:1px solid var(--line);border-radius:16px}article{padding:20px 16px;border-radius:26px}div{background:var(--card);margin-bottom:10px;overflow:hidden}b{display:block;padding:13px 15px;font-weight:600}b+b{border-top:1px solid var(--line)}b:has(small){position:relative;padding-right:30px}b:has(small):after{content:"›";position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--note)}b small{padding-right:12px;font-weight:400}button,strong{font:inherit;min-height:48px;padding:10px 15px;color:var(--ink);background:var(--card);cursor:pointer}button[aria-pressed=true],strong{background:var(--accent);color:var(--on)}strong{display:block;text-align:center;border-radius:30px;cursor:default}nav{display:flex;gap:6px;flex-wrap:wrap}nav button{flex:1}body.large article{font-size:21px}body.narrow article{max-width:320px}summary{cursor:pointer;color:var(--accent);padding:12px 0}
+b svg{position:absolute;width:21px;left:14px;top:50%;transform:translateY(-50%);fill:none;stroke:var(--accent);stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}b:has(svg){padding-left:46px}b:has(svg) small{padding:0}
 </style></head><body><main>
 <header>some:You　 /　 ANDROID　 /　 #904　 ·　 설계안</header>
 <h1>로어북·페르소나와 API 제공사 설정의 화면 체계 복원</h1>
@@ -16,22 +17,22 @@ main{max-width:1160px;margin:auto;padding:4vw}h1{font-size:clamp(24px,3vw,36px);
 <button onclick="toggle(this,'large')" aria-pressed="false">큰 글자</button>
 <button onclick="toggle(this,'narrow')" aria-pressed="false">320px</button>
 <section>
-<article><h2>←　설정</h2><h3>페르소나와 세계관</h3><div><b>페르소나 관리<small>대화 중인 페르소나 · 사진과 외형</small></b><b>내 로어북<small>페르소나가 함께 쓰는 세계관과 사실</small></b></div>
-<h3>앱</h3><div><b>대화<small>대화 방식과 목소리</small></b><b>화면<small>시스템 설정 따르기</small></b><b>데이터<small>백업과 복원</small></b><b>API 연결과 모델<small>xAI · OpenAI · Anthropic</small></b></div><p>페르소나 상세에서 연결할 책을 선택하고, 내 로어북에서 공용 원본을 편집한다.</p></article>
+<article><h2>←　설정</h2><h3>세계관</h3><div><b><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21v-2a8 5 0 0 1 16 0v2"/></svg>페르소나 관리<small>대화 중인 페르소나</small></b><b><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>내 로어북<small>공용 설정과 사실</small></b></div>
+<h3>앱</h3><div><b><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v13H9l-6 4zM7 9h10M7 13h6"/></svg>대화<small>선톡 · 이미지</small></b><b><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>화면<small>기기 설정 따름</small></b><b><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"/></svg>데이터<small>백업 · 스냅샷</small></b><b><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3v5m8-5v5M5 8h14v3a7 7 0 0 1-14 0zM12 18v4"/></svg>API 연결과 모델<small>xAI · OpenAI · Anthropic</small></b></div><p>페르소나 상세에서 연결할 책을 선택하고, 내 로어북에서 공용 원본을 편집한다.</p></article>
 <article><h2>←　API 연결과 모델</h2><h3>API 제공사</h3><div><b>xAI<small>연결 확인 완료</small></b><b>OpenAI<small>연결 확인 필요</small></b><b>Anthropic<small>미등록</small></b></div><h3>모델 적용 범위</h3>
-<nav><button aria-pressed="true" onclick="scope(0)">앱 기본</button><button aria-pressed="false" onclick="scope(1)">이 대화</button></nav><p id="scope">대화별 설정이 없을 때 사용해요.</p>
+<nav><button aria-pressed="true" onclick="scope(0)">앱 기본</button><button aria-pressed="false" onclick="scope(1)">이 대화</button></nav><p id="scope">대화별 설정이 없을 때 사용</p>
 <h3>역할별 모델</h3><div><b>채팅<small id="role">앱 기본 · xAI</small></b></div><div><b>이미지<small>연결 확인 필요</small></b></div><p>역할을 누르면 모델 선택이 열린다. 현재 대화가 없으면 이 대화를 비활성화한다. 연결 오류와 미저장 제안은 역할 안에 표시한다. 유료 음성 샘플 안내는 재생 버튼과 함께 둔다.</p></article>
-<article><h2>←　내 로어북</h2><small>작성자용 · 이 기기에서 함께 쓰는 설정</small><h3>보관함　›</h3>
-<p>공용 원본은 다음 요청부터 최신 내용이 반영돼요.</p>
+<article><h2>←　내 로어북</h2><small>작성자용 · 기기 공용</small><h3>▤ 보관함</h3>
+<p>수정하면 다음 요청부터 반영돼요.</p>
 <div><b>여름의 정원<small>연결된 페르소나 2명</small></b></div><div><b>푸른 시간의 도서관과 사라진 별들의 오래된 기록<small>연결된 페르소나 1명</small></b></div>
-<strong>새 로어북</strong>
+<strong>＋ 새 로어북</strong>
 <details open><summary>책을 열면</summary>로어북 상세<p>긴 책 이름은 본문에서 줄바꿈한다. 연결 현황 다음에 항목과 추가 버튼을 놓고 책 관리는 아래에 분리한다.</p></details>
 <details><summary>비어 있거나 불러오지 못하면</summary>첫 로어북을 만들어 보세요<p>조회 실패 시에는 빈 목록 대신 재시도를 제공한다. 보관함에서 사용 가능 목록으로 돌아갈 수 있다.</p></details></article></section>
 <h2>페르소나 상세에서 이어지는 화면</h2>
-<section><article><h2>로어북</h2><div><b>연결된 책 확인<small>공용 원본 보기</small></b><b>로어북 연결 선택<small>첫 대화 전 선택</small></b><b>인지와 먼저 꺼내기<small>사실별 조정</small></b></div></article>
-<article><h2>←　로어북 연결</h2><p>대상 페르소나와 현재 연결을 먼저 확인한다.</p><div><b>◉　여름의 정원</b><b>○　연결하지 않음</b></div><strong>연결 저장</strong><p>첫 대화 접수 뒤에는 연결이 고정된 이유를 표시한다. 저장 중에는 중복 입력을 막는다.</p></article>
-<article><h2>←　인지와 먼저 꺼내기</h2><small>작성자 전용</small><h3>인지 변경</h3>인지 부여 · 철회 · 유지<h3>먼저 꺼내기</h3>페르소나에 따름 · 먼저 꺼내지 않음 · 유지<p>변경 확인 후 적용한다. 일부만 성공하면 남은 조정만 다시 확인한다. 공개 허가와 구별한다.</p></article></section>
+<section><article><h2>로어북</h2><div><b>로어북 · 연결된 책 확인</b><b>로어북 연결 선택</b><b>인지와 먼저 꺼내기</b></div></article>
+<article><h2>←　로어북 연결</h2><p>첫 대화 전만 변경 가능</p><div><b>◉　여름의 정원</b><b>○　연결하지 않음</b></div><strong>연결 저장</strong><p>첫 대화 접수 뒤에는 연결이 고정된 이유를 표시한다. 저장 중에는 중복 입력을 막는다.</p></article>
+<article><h2>←　인지와 먼저 꺼내기</h2><small>작성자 전용</small><h3>인지 변경</h3>☑ 사실 선택<br>◉ 인지 부여　○ 철회　○ 유지<h3>먼저 꺼내기</h3>페르소나에 따름 · 먼저 꺼내지 않음 · 유지<p>변경 확인 후 적용한다. 일부만 성공하면 남은 조정만 다시 확인한다. 공개 허가와 구별한다.</p></article></section>
 <script>
 function toggle(el,c){el.setAttribute('aria-pressed',document.body.classList.toggle(c))}
-function scope(i){document.querySelectorAll('nav button').forEach((el,j)=>el.setAttribute('aria-pressed',i===j));document.getElementById('scope').textContent=i?'현재 대화에만 적용해요.':'대화별 설정이 없을 때 사용해요.';document.getElementById('role').textContent=i?'이 대화 · OpenAI':'앱 기본 · xAI'}
-</script></main></body></html>
+function scope(i){document.querySelectorAll('nav button').forEach((el,j)=>el.setAttribute('aria-pressed',i===j));document.getElementById('scope').textContent=i?'현재 대화에만 적용':'대화별 설정이 없을 때 사용';document.getElementById('role').textContent=i?'이 대화 · OpenAI':'앱 기본 · xAI'}
+</script><p>아이콘은 Android Material Rounded를 사용한다. 제공사 상태는 한글로 짧게 표기하고 연결 고정, 삭제와 유료 호출 안내는 유지한다. 적용 범위는 선택색과 체크 표시로 구별한다. 책 추가와 보관함은 아이콘과 이름을 함께 표시한다.</p></main></body></html>
