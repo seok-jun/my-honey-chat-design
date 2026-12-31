@@ -41,7 +41,7 @@ Material 기본 색과 Dynamic Color(배경화면 연동)는 쓰지 않는다. �
 | `outline` | `#3A3260` | `#DCD5F2` | 말풍선·카드 1dp 테두리 |
 | `fieldOutline` | `#7D73AE` | `#7F76AB` | 입력칸·선택칸 테두리. 배경과 3:1 이상 |
 | `sheet` | `#1E1838` | `#FFFFFF` | 아래 시트와 대화상자 바탕 |
-| `scrim` | `#0E0B1F` | `#0E0B1F` | 시트·대화상자 뒤 가림막. 두 테마 모두 어둡다 |
+| `scrim` | `#0E0B1F` | `#0E0B1F` | 아래 시트 뒤 가림막. 두 테마 모두 어둡다. 대화상자는 Android 창의 기본 어두운 가림막을 쓴다 |
 | `onSurface` | `#ECE8FF` | `#1C1733` | 본문 |
 | `onSurfaceVariant` | `#A9A2C9` | `#5F5880` | 시간, 읽음, 보조 글자 |
 | `primary` | `#9C8FFF` | `#4F3FC4` | 전송 버튼, 링크, 선택 상태 |
