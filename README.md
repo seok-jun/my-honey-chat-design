@@ -10,6 +10,7 @@ My Honey Chat UI/UX Visual Spec 전용 저장소.
 - 토큰 원본: `foundation/tokens.json` — 값은 여기서 먼저 고치고 가이드 표와 `foundation/compose/*.kt`를 같은 커밋에서 맞춘다.
 - 견본 페이지: `https://seok-jun.github.io/my-honey-chat-design/foundation/`
 - 앱 아이콘: `foundation/icon/` (SVG 원본, Android `res/` 내보내기)
+- 화면 안 아이콘: `foundation/icon/ui/` (제작 기준, SVG 원본, Android 벡터). `python scripts/ui_icons.py`가 규격을 검사하고 벡터와 미리보기를 만든다.
 
 ## Visual Spec 규칙
 
